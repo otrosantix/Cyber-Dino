@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Aprende Más - CyberSeguridad</title>
+  <style>
+    body {
+      background-color: #0E2F28;
+      color: #ffffff;
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      background-color: #1F4F45;
+      padding: 20px;
+      text-align: center;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 32px;
+    }
+
+    .intro {
+      text-align: center;
+      padding: 20px;
+    }
+
+    .intro p {
+      font-size: 18px;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .recursos {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+      padding: 30px;
+    }
+
+    .tarjeta {
+      background-color: #1C3C35;
+      border-radius: 10px;
+      width: 300px;
+      padding: 20px;
+      text-align: center;
+      box-shadow: 0 0 10px rgba(0,0,0,0.4);
+      transition: transform 0.2s;
+    }
+
+    .tarjeta:hover {
+      transform: scale(1.05);
+    }
+
+    .tarjeta h3 {
+      margin-top: 0;
+      color: #00FFD1;
+    }
+
+    .tarjeta p {
+      font-size: 15px;
+    }
+
+    .tarjeta a {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 8px 16px;
+      background-color: #00FFD1;
+      color: #000;
+      text-decoration: none;
+      border-radius: 5px;
+      font-weight: bold;
+    }
+
+    @media (max-width: 768px) {
+      .recursos {
+        flex-direction: column;
+        align-items: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Aprende Más</h1>
+</header>
+
+<div class="intro">
+  <p>Explora recursos educativos que te ayudarán a entender mejor el mundo de la ciberseguridad. Aquí encontrarás videos, artículos y material visual para aprender a protegerte en línea.</p>
+</div>
+
+<div class="recursos">
+  <div class="tarjeta">
+    <h3>Video: ¿Qué es la Ciberseguridad?</h3>
+    <p>Una explicación animada para comprender los conceptos básicos de la protección digital.</p>
+    <a href="#" target="_blank">Ver video</a>
+  </div>
+
+  <div class="tarjeta">
+    <h3>Artículo: 10 Consejos Clave</h3>
+    <p>Lee una guía rápida con recomendaciones prácticas para navegar seguro por Internet.</p>
+    <a href="#" target="_blank">Leer artículo</a>
+  </div>
+
+  <div class="tarjeta">
+    <h3>Infografía: Protege tu Cuenta</h3>
+    <p>Visualiza cómo crear contraseñas seguras y evitar robos de identidad.</p>
+    <a href="#" target="_blank">Ver infografía</a>
+  </div>
+</div>
+
+</body>
+</html>

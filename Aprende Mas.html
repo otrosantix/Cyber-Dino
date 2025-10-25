@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aprende más — Cyber Dino (apDivs)</title>
+<style>
+  /* Variables de color */
+  :root{--bg:#0E2F23;--panel:#0E2F25;--accent:#26D394;--muted:#9BE3CD;--card:#13382f;--glass:rgba(255,255,255,0.03)}
+  html,body{height:100%;margin:0;background:var(--bg);font-family:"Minecraft", Inter, Arial, sans-serif;color:var(--muted)}
+
+  /* Contenedor base (para Dreamweaver diseño con ancho fijo) */
+  #apDivContainer{position:relative;width:1785px;margin:0 auto;min-height:100vh}
+
+  /* Header / nav (apDiv1) */
+  #apDiv1{
+	position: absolute;
+	left: 0;
+	top: 0;
+	width: 1544px;
+	height: 120px;
+	background: var(--panel);
+	box-shadow: 0 6px 18px rgba(0,0,0,0.35);
+	border-bottom: 1px solid rgba(38,211,152,0.08);
+	z-index: 60
+}
+  /* Logo (apDiv2) */
+  #apDiv2{
+	position: absolute;
+	left: 1171px;
+	top: 362px;
+	width: 200px;
+	height: 104px;
+	display: flex;
+	align-items: center;
+	gap: 12px
+}
+  #apDiv2 img{width:72px;height:72px;border-radius:10px;animation:flotar 2s ease-in-out infinite}
+  @keyframes flotar{0%{transform:translateY(0)}50%{transform:translateY(-6px)}100%{transform:translateY(0)}}
+  #apDiv2 h1{margin:0;font-size:20px;color:var(--accent)}
+  #apDiv2 .sub{font-size:12px;color:var(--muted)}
+
+  /* Nav links (apDiv3) */
+  #apDiv3{
+	position: absolute;
+	right: 600px;
+	top: 38px;
+	height: 48px;
+	display: flex;
+	align-items: center;
+	gap: 18px;
+	z-index: 61
+}
+  #apDiv3 a{color:var(--muted);text-decoration:none;padding:8px 10px;border-radius:6px;transition:all .18s}
+  #apDiv3 a:hover{color:var(--accent);transform:translateY(-3px)}
+
+  /* Recursos button (apDiv4) */
+  #apDiv4{position:absolute;right:32px;top:28px}
+  .cta-btn{background:var(--accent);color:var(--panel);padding:10px 14px;border-radius:8px;border:none;cursor:pointer;font-weight:700}
+
+  /* HERO / contenido principal (apDiv5) */
+  #apDiv5{
+	position: absolute;
+	left: 192px;
+	top: 183px;
+	width: 969px;
+	padding: 28px;
+	border-radius: 12px;
+	background: linear-gradient(180deg, rgba(255,255,255,0.02), transparent);
+	box-shadow: 0 10px 30px rgba(0,0,0,0.45);
+	min-height: 420px;
+	height: 806px;
+}
+  #apDiv5 h2{color:var(--accent);margin:0 0 8px}
+  #apDiv5 p.lead{color:var(--muted)}
+
+  /* Grid de tarjetas (apDiv6..apDiv9 dentro apDiv5) */
+  .card{background:var(--card);padding:16px;border-radius:10px;border:1px solid rgba(255,255,255,0.03);transition:transform .25s, box-shadow .25s;margin-bottom:14px}
+  .card:hover{transform:translateY(-8px);box-shadow:0 20px 40px rgba(0,0,0,0.6)}
+  .card h3{margin:0 0 8px;color:var(--accent)}
+  .tag{display:inline-block;font-size:12px;padding:6px 8px;border-radius:6px;background:var(--glass);color:var(--muted)}
+
+  /* Accordion (apDiv10,11...) */
+  .acc-btn{width:100%;text-align:left;padding:12px;border:0;background:rgba(0,0,0,0.05);color:var(--muted);cursor:pointer;border-radius:8px;display:flex;justify-content:space-between;align-items:center}
+  .acc-content{padding:12px 14px;display:none;color:#d3efe6}
+
+  /* Sidebar recursos (apDiv12) */
+  #apDiv12{position:absolute;right:50px;top:150px;width:420px;padding:14px;border-radius:12px;background:linear-gradient(180deg, rgba(38,211,148,0.06), transparent);min-height:220px}
+  #apDiv12 h3{color:var(--accent);margin-top:0}
+  #apDiv12 img{width:72px;height:72px;border-radius:10px}
+
+  /* Explicaciones y actividades (apDiv13 & apDiv14) */
+  #apDiv13{
+	position: absolute;
+	left: 140px;
+	top: 1122px;
+	width: 929px;
+	padding: 24px;
+	border-radius: 12px;
+	background: var(--panel)
+}
+  #apDiv14{
+	position: absolute;
+	left: 36px;
+	top: 1075px;
+	width: 1063px;
+	padding: 24px;
+	border-radius: 12px;
+	background: linear-gradient(180deg, rgba(255,255,255,0.01), transparent)
+}
+
+  /* Footer (apDiv15) */
+  #apDiv15{position:absolute;left:0;top:1250px;width:1785px;padding:20px;text-align:center;color:var(--muted);opacity:.95;background:transparent}
+
+  /* Boton practica (apDiv16) */
+  #apDiv16{position:absolute;left:770px;top:1120px;width:245px;text-align:center}
+  .boton-practica{display:inline-block;width:100%;background:var(--accent);color:var(--panel);padding:12px;border-radius:10px;text-decoration:none;font-weight:700}
+  .boton-practica:hover{background:#1ab081}
+
+  /* Responsive small helper (for Dreamweaver preview only) */
+  @media (max-width:1200px){#apDivContainer{transform:scale(.7);transform-origin:top left}}
+.acc-btn1 {width:100%;text-align:left;padding:12px;border:0;background:rgba(0,0,0,0.05);color:var(--muted);cursor:pointer;border-radius:8px;display:flex;justify-content:space-between;align-items:center}
+.acc-btn2 {width:100%;text-align:left;padding:12px;border:0;background:rgba(0,0,0,0.05);color:var(--muted);cursor:pointer;border-radius:8px;display:flex;justify-content:space-between;align-items:center}
+#apDiv17 {	position: absolute;
+	left: 50px;
+	top: 147px;
+	width: 1130px;
+	padding: 28px;
+	border-radius: 12px;
+	background: linear-gradient(180deg, rgba(255,255,255,0.02), transparent);
+	box-shadow: 0 10px 30px rgba(0,0,0,0.45);
+	min-height: 420px
+}
+#apDiv21 {
+	position: absolute;
+	left: 189px;
+	top: 1108px;
+	width: 983px;
+	padding: 24px;
+	border-radius: 12px;
+	background: linear-gradient(180deg, rgba(255,255,255,0.02), transparent);
+	box-shadow: 0 10px 30px rgba(0,0,0,0.45);
+	min-height: 420px
+}
+#apDiv18 {
+	position: absolute;
+	width: 183px;
+	height: 115px;
+	z-index: 1;
+	left: 346px;
+	top: 50px;
+}
+#apDiv19 {
+	position: absolute;
+	width: 137px;
+	height: 122px;
+	z-index: 61;
+	left: 13px;
+	top: -5px;
+}
+#apDiv20 {
+	position: absolute;
+	width: 652px;
+	height: 66px;
+	z-index: 1;
+	left: 403px;
+	top: 7px;
+	z-index: 65;
+	font-family: Minecraft;
+	color: #26D39A;
+	font-size: 80px;
+}
+#apDiv22 {	position: absolute;
+	width: 652px;
+	height: 66px;
+	z-index: 1;
+	left: 403px;
+	top: 7px;
+	z-index: 65;
+	font-family: Minecraft;
+	color: #26D39A;
+	font-size: 80px;
+	}
+#apDiv24 {
+	position: absolute;
+	width: 36px;
+	height: 42px;
+	z-index: 1;
+	left: 29px;
+	top: 18px;
+	z-index: 65;
+	font-family: Minecraft;
+	color: #26D39A;
+	font-size: 40px;
+}
+</style>
+</head>
+<body>
+<div id="apDivContainer">
+  <!-- Header / Nav -->
+  <div id="apDiv1"></div>
+  <!-- Hero / main cards -->
+  <div id="apDiv5">
+    <h2>Aprende más: amenazas digitales y virus</h2>
+    <p class="lead">En esta página explicamos de forma simple y segura qué son las amenazas virtuales, los virus informáticos y cómo protegerte paso a paso.</p>
+    <!-- Card 1: Amenazas -->
+    <div id="apDiv6" class="card">
+      <h3>Amenazas virtuales</h3>
+      <div class="tag">Básico</div>
+      <p class="small">Tipos comunes: phishing, malware, ransomware, spyware y ataques de red.</p>
+      <div class="accordion">
+        <div id="apDiv10" class="acc-item">
+          <button class="acc-btn1" onclick="toggleAcc(this)">¿Qué es phishing?<span>+</span></button>
+          <div class="acc-content">Phishing: correos o mensajes falsos que intentan engañarte para robar tus contraseñas o datos. No abras enlaces si no estás seguro.</div>
+        </div>
+        <div id="apDiv11" class="acc-item">
+          <button class="acc-btn1" onclick="toggleAcc(this)">Ransomware<span>+</span></button>
+          <div class="acc-content">Ransomware: un tipo de malware que cifra tus archivos y pide dinero para devolverlos. Hacer copias de seguridad y no bajar adjuntos sospechosos ayuda a prevenirlo.</div>
+        </div>
+      </div>
+    </div>
+    <!-- Card 2: Virus informaticos -->
+    <div id="apDiv7" class="card">
+      <h3>Virus informáticos</h3>
+      <div class="tag">Definición</div>
+      <p class="small">Un virus es un programa que se copia a sí mismo e intenta dañar o usar tu equipo sin permiso.</p>
+      <ul>
+        <li>Se propagan por archivos, dispositivos USB o descargas.</li>
+        <li>Diferencia con malware: "malware" es un término general; virus es un tipo específico.</li>
+        <li>Ejemplos: archivos que borran datos, troyanos que abren puertas al atacante.</li>
+      </ul>
+    </div>
+    <!-- Card 3: Como protegerte -->
+    <div id="apDiv8" class="card">
+      <h3>Cómo protegerte</h3>
+      <div class="tag">Práctico</div>
+      <ol>
+        <li>Mantén tu sistema y programas actualizados.</li>
+        <li>Usa antivirus confiable y analiza tu equipo.</li>
+        <li>No abras enlaces ni archivos de personas desconocidas.</li>
+        <li>Haz copias de seguridad periódicas (en la nube o disco externo).</li>
+        <li>Usa contraseñas fuertes y activa la verificación en dos pasos.</li></ol></div>
+    <!-- Card 4: Señales -->
+    <div id="apDiv9" class="card pulse"></div>
+  </div>
+  <!-- fin apDiv5 -->
+
+  <!-- Sidebar recursos -->
+  <!-- Explicacion sencilla -->
+  <!-- Actividades -->
+  <!-- Boton practica -->
+  <!-- Footer -->
+</div> 
+<!-- fin container -->
+<script>
+  function toggleAcc(btn){
+    const content = btn.nextElementSibling;
+    const open = content.style.display === 'block';
+    const parent = btn.closest('.accordion');
+    if(parent) parent.querySelectorAll('.acc-content').forEach(c=>c.style.display='none');
+    if(parent) parent.querySelectorAll('.acc-btn span').forEach(s=>s.textContent='+');
+    if(!open){ content.style.display='block'; btn.querySelector('span').textContent='-'; }
+  }
+  function openResources(){ alert('Recursos: Mantén tu antivirus actualizado y usa contraseñas fuertes. (Simulación)'); }
+  function downloadGuide(){ alert('Función de descarga simulada. Agrega un PDF a la carpeta y enlázalo si quieres descarga real.'); }
+  function runCheck(){ alert('Revisión rápida: No se ha detectado nada (esto es una simulación). Para revisar realmente, usa un antivirus.'); }
+</script>
+<div id="apDiv21" class="hero-card">
+  <h2 style="color:var(--accent)">Explicación sencilla</h2>
+  <p class="small">Aquí te explicamos en palabras fáciles las amenazas más comunes:</p>
+  <h4 class="acc-btn1" style="color:var(--accent)">Phishing</h4>
+  <p class="card">pishingEl atacante envía un mensaje que parece de una empresa conocida (banco, plataforma). Te pide datos o que sigas un enlace. Si pides verificar, revisa la dirección del remitente y nunca des tu contraseña.</p>
+  <h4 class="acc-btn" style="color:var(--accent)">Malware</h4>
+  <p class="card">Programa malicioso que puede robar información o controlar tu equipo. Se instala por descargas, enlaces falsos o dispositivos infectados.</p>
+  <h4 class="acc-btn" style="color:var(--accent)">Ransomware</h4>
+  <p class="card">Cifra tus archivos y pide dinero. La mejor defensa son las copias de seguridad frecuentes y no abrir archivos desconocidos.</p>
+  <h4 class="acc-btn" style="color:var(--accent)">Spyware y adware</h4>
+  <p class="card">Spyware espía lo que haces; adware muestra anuncios molestos. Ambos pueden llegar con programas gratis que no son confiables.</p>
+</div>
+<div class="card" id="apDiv20">APRENDE MAS</div>
+<a href="Index.html"<div class="card" id="apDiv24">←</div></a>
+</body>
+</html>
